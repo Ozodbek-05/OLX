@@ -1,4 +1,3 @@
-from apps.auth.queries import get_all_users
 from core.utils import main_menu, get_user_option
 
 
@@ -15,4 +14,5 @@ class Menu:
 
 
 if __name__ == '__main__':
+    # execute_tables()
     Menu.main_menu()
