@@ -6,6 +6,7 @@ posts_query = """
                   description TEXT         NOT NULL,
                   price       INTEGER      NOT NULL,
                   is_active   BOOLEAN   DEFAULT FALSE,
+                  user_id     INTEGER   REFERENCES users(id),
                   created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                   updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
               ) \

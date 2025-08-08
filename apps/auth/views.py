@@ -1,10 +1,8 @@
 import random
-
 from twilio.rest import Client
-
 from apps.auth.queries import AuthQueries
 from apps.auth.utils import AuthValidation
-from core.config import AUTH_TOKEN, ACCOUNT_SID
+from core.config import AUTH_TOKEN, ACCOUNT_SID, ADMIN_LOGIN, ADMIN_PASSWORD
 
 
 class RegisterView(AuthValidation, AuthQueries):
@@ -38,7 +36,7 @@ class RegisterView(AuthValidation, AuthQueries):
             code = self.generate_code(phone_number)
 
             client.messages.create(
-                body=f"Hello! This is your Olx_n68 account verification code: {code}",
+                body=f"Hello! This is your Olx account verification code: {code}",
                 from_=twilio_number,
                 to=to_number
             )
@@ -72,13 +70,16 @@ class RegisterView(AuthValidation, AuthQueries):
 
 class LoginView(AuthQueries):
     def login(self):
-        phone_number = input("Enter your phone number: ")
+        phone_number = input("Enter your username or phone number: ")
         password = input("Enter your password: ")
         user = self.get_user_by_phone_number(phone_number)
         if user and user['password'] == password:
             self.update_user_is_login(phone_number=phone_number)
             print(f"Welcome, {user['full_name']}")
-            return True
+            return 'user'
+        elif phone_number == ADMIN_LOGIN and password == ADMIN_PASSWORD:
+            print(f"Welcome, Admin")
+            return 'admin'
         return False
 
 

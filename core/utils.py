@@ -8,6 +8,42 @@ main_menu = """
 """
 
 
+user_menu = """
+1. Show my products
+2. Messages
+3. Add a product
+4. Update product
+5. Delete product
+6. Log Out
+"""
+
+
+message_menu = """
+1. Send message
+2. Back
+"""
+
+
+admin_menu = """
+1. Show all users
+2. Get user products
+3. Active products
+4. Inactive products
+5. Products statistics
+6. Update user data
+7. Log Out
+"""
+
+update_menu = """
+1. Update phone number
+2. Update password
+"""
+
+comments_menu = """
+1. Send comment
+2. Back
+"""
+
 def get_user_option(menu: str, max_option: int):
     while True:
         print(menu)
